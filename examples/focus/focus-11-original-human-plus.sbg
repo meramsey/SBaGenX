@@ -1,0 +1,25 @@
+## Focus 11 - Original Human Plus - Access Channel
+## Best-effort tone-only hold. Regenerate 09:35-11:25, checked against
+## HP040 Sleep. The local middle-pair midpoint was aligned to 169.35 Hz.
+## The resulting medians are pitch estimates, not a tape-speed calibration.
+##
+##                 Left Hz  Right Hz  Level relative to the low pair
+## Low              108.33    106.76     0.00 dB
+## Middle           167.36    171.36    -0.56 dB
+## Upper            412.39    405.00    -0.71 dB
+##
+## Each voice places one pitch in each ear. Positive offsets put the
+## higher pitch on the left. Target about 8% steady RMS per channel.
+## This omits narration, moving background, drift and return tones.
+-SE
+-r 44100
+-R 100
+-F 15000
+
+off: -
+hp11: 107.545+1.57/6.8496 169.360-4.00/6.4219 408.695+7.39/6.3120
+
+00:00:00 off ->
+00:00:15 hp11
+00:29:45 hp11 ->
+00:30:00 off

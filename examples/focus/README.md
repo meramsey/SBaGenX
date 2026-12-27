@@ -1,18 +1,48 @@
 # Focus 11 listening examples
 
-These examples use AI-assisted spectral analysis of personal copies. The two SyncCreation sequences let listeners compare the same exercise across SyncCreation editions. Each runs for 30 minutes with 15-second fades. Both target about 8% steady-state RMS per channel. They omit the original voice, ambience and changes in level.
+These examples use AI-assisted spectral analysis of personal copies. Compare three tone-only Access Channel holds in stereo. Original Human Plus puts a different pitch in each ear for each pair. SyncCreation 1.0 and 2.0 include shared pitches in both ears. Each example runs for 30 minutes with 15-second fades and targets about 8% steady-state RMS per channel. All three omit narration, moving ambience and changes in the source mix.
 
 | File in `examples/focus/` | What it represents |
 | --- | --- |
+| [`focus-11-original-human-plus.sbg`](focus-11-original-human-plus.sbg) | Original Human Plus. Three ear-specific pairs from the quiet 09:35–11:25 passage in Regenerate, aligned to the pitch reference in HP040 Sleep. |
 | [`focus-11-synccreation-1.0.sbg`](focus-11-synccreation-1.0.sbg) | Access Channel, track 04 in the 1.0 copy. All 13 shared lines from 14:00–18:00, including 257/261 Hz. |
 | [`focus-11-synccreation-2.0.sbg`](focus-11-synccreation-2.0.sbg) | Access Channel, track 03 in the 2.0 copy. A 26-line selection from 21:00–25:00 with the repeating low-frequency structure and three groups of ±40 Hz sidebands. |
 | [`focus-11-a.sbg`](focus-11-a.sbg) | Earlier independent two-pair FLAC study with pink noise. |
 | [`focus-11-b.sbg`](focus-11-b.sbg) | Earlier pink-noise audition emphasizing the three higher carrier groups. |
 | [`focus-11-c.sbg`](focus-11-c.sbg) | Earlier alternative with the intermittent 175/179 Hz pair sustained for comparison. |
 
-The earlier A/B/C files retain their tones and timings. Use `-R 100` for file output. At 44.1 and 48 kHz the stock 14.2.0 CLI rounds the buffer duration down to zero milliseconds with `-R 1000`, which aborts WAV export.
+The earlier A/B/C files retain their tones and timings. Use `-R 100` for file output. At 44.1 and 48 kHz the tested POSIX CLI rounds the buffer duration down to zero milliseconds with `-R 1000`, which aborts WAV export.
 
-## Why two editions?
+## Original Human Plus
+
+Regenerate gives the Eleven cue near 06:48 and starts closing the Access Channel near 11:57. Its upper pair lasts until about 12:09. The lower two pairs continue into the later hold. All three passed together in 22 of 22 five-second windows at 09:35–11:25. This example extends that quiet passage to a steady hold.
+
+The cassette transfer varies in pitch. For each five-second frame, divide each pitch by the ratio of the middle pair’s midpoint to 169.35 Hz, the approximate midpoint in Sleep. The resulting channel medians are comparison estimates. This alignment does not establish the original tape speed.
+
+| Pair | Left Hz | Right Hz | Right minus left Hz | Relative level |
+| --- | ---: | ---: | ---: | ---: |
+| Low | 108.33 | 106.76 | −1.57 | 0.00 dB |
+| Middle | 167.36 | 171.36 | +4.00 | −0.56 dB |
+| Upper | 412.39 | 405.00 | −7.39 | −0.71 dB |
+
+The levels summarize the quiet passage, using one gain per pair. In the sequence a positive offset places the higher pitch on the left, opposite to the sign convention in the table. For example, `408.695+7.39` gives 412.39 Hz on the left and 405.00 Hz on the right.
+
+The upper pair is the strongest timing marker in both copies. Test non-overlapping five-second Hann frames for a right-minus-left gap of −7.50 ± 0.25 Hz. Require each peak to exceed the nearby median by at least 12 dB and the other ear at that pitch by at least 6 dB. Speech can obscure these peaks.
+
+| Recording | Access passage | Upper-pair detections | Outside that passage |
+| --- | --- | ---: | ---: |
+| Regenerate | 06:50–12:10 | 41/64 | 0/290 |
+| HP040 Sleep | 06:55–12:25 | 48/66 | 0/294 |
+
+**HP001 Attention** reverses all three pairs in the measured copy. At 06:55–12:25 its left/right medians were 106.76/108.31, 171.36/167.36 and 404.98/412.37 Hz. To audition that ear order, use this line in a local copy of the sequence. Reversing the three signs swaps the channels while retaining the Regenerate pitches and levels.
+
+```text
+hp11: 107.545-1.57/6.8496 169.360+4.00/6.4219 408.695-7.39/6.3120
+```
+
+The earlier `focus-11-a.sbg` retains its two pairs and pink noise. This separate three-pair example omits the roughly 12-second changes in background balance, pitch drift, return tones and ±40 Hz sideband groups.
+
+## Why two SyncCreation editions?
 
 The 1.0 track labeled Focus 12 actually guides Access Channel. The Eleven cue is at 11:26, while track 03 in that copy guides Focus 10. The 2.0 track gives the Eleven cue at 15:45. These identifications apply to the copies measured.
 
@@ -27,13 +57,14 @@ Both matched samples contain tones near 198/202, 298/302 and 396.25/403.75 Hz in
 
 The offsets describe the timing of changes in spectral color. They do not specify a delay for an entire audio channel. The detailed offsets come from short passage fits. The longer test uses left-minus-right level in 40 bands between 500 Hz and 16 kHz, 0.5 s Hann frames every 0.25 s and a fixed six-harmonic prediction across halves. Lag r compares the data with a delayed copy. Both correlations describe the recordings.
 
-The recordings support two distinct variants. The sideband spacings and the much slower background cycles are different quantities. Matching the pitches and average noise level alone can still leave a static-sounding result. Neither steady example should be treated as a recreation of those moving dips.
+The two SyncCreation recordings support distinct variants. The sideband spacings and the much slower background cycles are different quantities. Matching the pitches and average noise level alone can still leave a static-sounding result. Neither steady example should be treated as a recreation of those moving dips.
 
 ## How to compare
 
-From the repository root, run both examples from the beginning with the default sbagenxlib sequence backend.
+From the repository root, run all three examples from the beginning with the default sbagenxlib sequence backend.
 
 ```sh
+sbagenx -W -o hp11.wav examples/focus/focus-11-original-human-plus.sbg
 sbagenx -W -o sc1.wav examples/focus/focus-11-synccreation-1.0.sbg
 sbagenx -W -o sc2.wav examples/focus/focus-11-synccreation-2.0.sbg
 ```
@@ -42,4 +73,6 @@ In 2.0, the first two seconds are silent. This initializes the relative phases o
 
 ## Validation
 
-Checks used the POSIX build of SBaGenX 14.2.0. All five files passed `--dry-run`. Local checks rendered all five 30-minute stereo sequences at normal speed. Each output stayed below full scale. Two 60-second checks per new sequence, near the start and end, resolved all 13 and 26 selected pitches in both channels. The four opposing flanks measured within 0.01° of 180° across channels, while the other tones agreed within 0.01° of zero.
+All six Focus 11 files passed `--dry-run` with the POSIX build of SBaGenX (source revision `683c727`, GCC 14.2.0). The Original Human Plus WAV contained 79,380,000 stereo frames at 44,100 Hz. Each channel measured 8.00% RMS over the hold excluding fades. Peak magnitude was 0.196 of full scale. Two 100-second Hann spectra starting at 00:30 and 27:50 resolved all six assigned frequencies on a 0.01 Hz grid and reproduced the relative levels within 0.01 dB.
+
+Earlier local checks rendered all five A/B/C and SyncCreation sequences at normal speed. Each output stayed below full scale. Two 60-second checks per SyncCreation sequence, near the start and end, resolved all 13 and 26 selected pitches in both channels. The four opposing flanks measured within 0.01° of 180° across channels, while the other tones agreed within 0.01° of zero.
