@@ -1,0 +1,24 @@
+## Focus 34-45 - X27 recording range
+## Best-effort tone study. 30 minutes, no narration or noise bed.
+## One recording label, not separate levels within the range.
+## Shared 2396.667 Hz with +/-42 Hz AM flanks. Weak 7190 and
+## 11983.335 Hz components retain their right-ear advantage.
+## The high-only mix has a deliberately low peak (below -32 dBFS).
+## In half-carrier tokens the unused ear is a silent 0 Hz sine.
+##
+## Reference pitches in Hz (left / right before any exchange):
+## 2396.667 shared  (fixed)
+## 7190 shared  (fixed)
+## 11983.335 shared  (fixed)
+-SE
+-r 44100
+-R 100
+-F 15000
+
+off: -
+core: 2354.667/0.461881 2396.667/1.44486 2438.667/0.461881 3595+7190/0.04726 3595-7190/0.074902 5991.6675+11983.335/0.024378 5991.6675-11983.335/0.036475
+
+00:00:00 off ->
+00:00:15 core
+00:29:45 core ->
+00:30:00 off

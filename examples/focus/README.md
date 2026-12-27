@@ -1,4 +1,56 @@
-# Focus 11 listening examples
+# Focus listening examples
+
+These files are standalone stereo tone studies. The [Focus 11 examples](#focus-11-listening-examples) and the older lettered sequences keep their original settings. The ten additional examples below each play for 30 minutes at 44.1 kHz. They contain no source audio, narration, preparatory stages, return cues or background noise.
+
+## Choosing a sequence
+
+| Focus | File | What to listen for |
+| --- | --- | --- |
+| 18 | [Heart Space](focus-18-heart-space.sbg) | Four moving pairs from Gaia Step 4. The top pair is 365.2454 / 374.7461 Hz. |
+| 18 | [Heartline Intro](focus-18-hl-intro.sbg) | Fixed left and right pitches, with a different 367.2471 / 376.7472 Hz pair. |
+| 23 | [Lifeline Intro](focus-23-ll-intro.sbg) | Two low pairs. The weak 200.722 Hz right candidate is 24 dB below its left partner. |
+| 23 | [Lifeline Free Flow](focus-23-ll-free-flow.sbg) | A stronger left bias near 50 Hz, with the right line near 201 Hz 18 dB below the left. Both right lines are uncertain. |
+| 25 | [Lifeline composite](focus-25.sbg) | The 501.94 / 505.94 Hz pair, an upper trio, a low pair and a shared 2015.8 Hz carrier with 36 Hz amplitude modulation. |
+| 27 | [Afterlife Landscape](focus-27.sbg) | Four moving pairs, including the reversed pair near 988 Hz. A separate moving group near 2349 Hz has unequal flanks. |
+| 34–35 | [Interdimensional Home](focus-34-35.sbg) | The 48.5998 and 49.3992 Hz tones stay in both ears. Six higher pairs move, with gaps near 4, 4.3, 3.7 and 16.5 Hz. |
+| 34–45 | [X27 Intro](focus-34-45.sbg) | Quiet, shared 2396.667 Hz carrier with 42 Hz modulation and two weak harmonics. This range is one recording label. |
+| 42 | [Multidimensional Expressions](focus-42.sbg) | A provisional reference from the combined Gaia Step 9 exercise covering 42 and 49. A fixed low pair accompanies the moving 4 and 7.33 Hz groups. |
+| 49 | [Return to Wholeness](focus-49.sbg) | Two fixed low pairs with 0.30 and 1.5008 Hz gaps, plus moving pairs near 4 and 10 Hz. |
+
+The two Lifeline 23 files model the lower groups alone. The possible right partners are sustained at reduced levels for comparison. They were intermittent in the recordings. The older 23, 25 and 27 examples use different pitch sets.
+
+## Playback and WAV export
+
+Use the native `sbagenxlib` sequence backend. Start at the beginning to preserve phase initialization. With a POSIX build on the path, run these commands from the repository root.
+
+```sh
+export SBAGENX_SEQ_BACKEND=sbagenxlib
+sbagenx --dry-run examples/focus/focus-18-heart-space.sbg
+sbagenx examples/focus/focus-18-heart-space.sbg
+sbagenx -W -o heartline.wav examples/focus/focus-18-hl-intro.sbg
+```
+
+Replace the filename with any link in the table. For comparison, listen after 00:15 for at least 60 seconds. Nine examples target approximately 8% steady RMS in the louder channel. The high-frequency X27 study deliberately peaks below −32 dBFS. Use a common playback gain so that the level differences remain audible.
+
+## How the tones are placed
+
+Each file lists the direct pitches in its header. For a conventional pair, `392-4` produces 390 Hz on the left and 394 Hz on the right. `392+4` reverses them. The Heartline and Lifeline 23 files use frequency-specific `-c` factors to retain unequal ear levels. In the 25, 27 and X27 files, some tokens pair a pitch with a silent zero-frequency sine. For example, `1007.9+2015.8` plays 2015.8 Hz only on the left. Its mirror supplies the same pitch to the right at a separate gain.
+
+**Movement.** Heart Space and Gaia Steps 7–10 use mirrored voices. Their gains follow the square roots of (1 + 0.98 sin θ) / 2 and (1 − 0.98 sin θ) / 2. Each group uses its own starting phase. One-second gain points are joined by linear slides across 59 cycles of 30 seconds each. Pitch stays constant. The two members exchange prominence in opposite directions. The separately moving background in the recordings, including the 7.5-second upper texture, is outside these tone studies.
+
+**Placement.** The 34–35 example starts with two silent seconds. A frequency slide during this silence sets the phase of each low-frequency copy relative to the direct signal. The copies trail by 26.25° and 23.35° and are 1.38 dB quieter. Playback then fades in over 13 seconds. Every other example fades in over 15 seconds. All fade out over the final 15 seconds.
+
+**Modulation.** The 25 and X27 examples synthesize the center and both sidebands as separate lines. A shared carrier with flanks 36 or 42 Hz away has a changing amplitude in each ear. These offsets do not describe a frequency difference between ears. For 27, the four strongest components of the reference's combined amplitude and frequency modulation are 2265.31, 2307.31, 2349.31 and 2391.31 Hz. Each has its own stereo gains. This uses the remaining eight of 16 voices after the four moving pairs. Weaker components, including 2433.31 Hz, are omitted.
+
+The reference settings come from [the two 18 profiles](https://github.com/txus/farfield/pull/2), [the Lifeline 23 profiles](https://github.com/txus/farfield/pull/4) and [the six 25–49 profiles](https://github.com/txus/farfield/pull/6). No external renderer is needed. The choices of steady groups and relative levels are approximations. Some signals occur in more than one exercise.
+
+## Native checks for the ten additional examples
+
+The POSIX CLI built from SBaGenX revision `56c0447` parsed each file with `--dry-run` and `-D` using the library backend. Each WAV contained 79,380,000 stereo frames at 44,100 Hz. No channel clipped. In two 90-second Hann analyses starting at 00:45 and 27:45, every retained pitch was within 0.001 Hz of its target. Integrated tone levels, measured relative to the common gain of each render, were within 0.05 dB of the modeled levels.
+
+For each moving pitch, one-second left and right powers were compared using their difference divided by their sum. The correlation with the intended 30-second balance curve exceeded 0.999 in both excerpts. These checks compare the rendered examples to their synthesis targets. They do not measure how closely a whole recording was recreated.
+
+## Focus 11 listening examples
 
 These examples use AI-assisted spectral analysis of personal copies. Compare three tone-only Access Channel holds in stereo. Original Human Plus puts a different pitch in each ear for each pair. SyncCreation 1.0 and 2.0 include shared pitches in both ears. Each example runs for 30 minutes with 15-second fades and targets about 8% steady-state RMS per channel. All three omit narration, moving ambience and changes in the source mix.
 

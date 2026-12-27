@@ -1,0 +1,24 @@
+## Focus 25 - Lifeline Intro and Free Flow composite
+## Best-effort tone study. 30 minutes, no narration or noise bed.
+## Five fixed pairs. The upper trio shares one group gain.
+## The shared 2015.8 Hz carrier and +/-36 Hz lines model AM.
+## Its right side is 4.2 dB stronger. No 36 Hz interaural gap.
+## In half-carrier tokens the unused ear is a silent 0 Hz sine.
+##
+## Reference pitches in Hz (left / right before any exchange):
+## 49.744 / 50.494  (fixed)
+## 597.94 / 601.94, 752.9 / 756.9, 897.9 / 901.9  (fixed)
+## 501.94 / 505.94  (fixed)
+## 2015.8 shared  (fixed)
+-SE
+-r 44100
+-R 100
+-F 15000
+
+off: -
+core: 50.119-0.75/10.652466 599.94-4/0.891926 754.9-4/0.891926 899.9-4/0.891926 503.94-4/3.368605 989.9+1979.8/0.18831 989.9-1979.8/0.305403 1007.9+2015.8/0.479334 1007.9-2015.8/0.777389 1025.9+2051.8/0.18831 1025.9-2051.8/0.305403
+
+00:00:00 off ->
+00:00:15 core
+00:29:45 core ->
+00:30:00 off

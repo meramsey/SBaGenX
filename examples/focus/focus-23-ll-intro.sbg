@@ -1,0 +1,23 @@
+## Focus 23 - Lifeline Intro
+## Best-effort tone study. 30 minutes, no narration or noise bed.
+## Two-pair baseline after the spoken entry at 18:55.
+## The 200.722 Hz right candidate was intermittent. Its continuous
+## presence here, 24 dB below the left line, is a listening model.
+## The -c points set ear gains. Upper-pair trials are separate.
+##
+## Reference pitches in Hz (left / right before any exchange):
+## 49.7431 / 50.4928  (fixed)
+## 199.2222 / 200.722  (fixed)
+-SE
+-r 44100
+-R 100
+-F 15000
+-c 49.7431=1.1614486138,50.4928=0.8609937522,199.2222=3.9810717055,200.722=0.2511886432
+
+off: -
+core: 50.11795-0.7497/9.495064 199.9721-1.4998/0.634597
+
+00:00:00 off ->
+00:00:15 core
+00:29:45 core ->
+00:30:00 off

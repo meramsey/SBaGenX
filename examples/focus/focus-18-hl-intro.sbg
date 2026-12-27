@@ -1,0 +1,23 @@
+## Focus 18 - Heartline Intro
+## Best-effort tone study. 30 minutes, no narration or noise bed.
+## Four fixed pairs. The fourth is 367.2471 / 376.7472 Hz.
+## The -c points preserve each ear level at its own pitch.
+##
+## Reference pitches in Hz (left / right before any exchange):
+## 193.9985 / 197.9985  (fixed)
+## 244.9983 / 248.9981  (fixed)
+## 291.9977 / 295.9973  (fixed)
+## 367.2471 / 376.7472  (fixed)
+-SE
+-r 44100
+-R 100
+-F 15000
+-c 193.9985=1.0092528861,197.9985=0.9908319449,244.9983=1.0080916094,248.9981=0.9919733392,291.9977=0.9919733392,295.9973=1.0080916094,367.2471=0.9874156357,376.7472=1.0127447488
+
+off: -
+core: 195.9985-4/7.392873 246.9982-3.9998/5.872368 293.9975-3.9996/4.828511 371.99715-9.5001/3.835423
+
+00:00:00 off ->
+00:00:15 core
+00:29:45 core ->
+00:30:00 off
