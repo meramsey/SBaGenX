@@ -1,0 +1,32 @@
+## Focus 11 - SyncCreation 2.0 - Access Channel
+## Track 03, Eleven cue at 15:45. Tone-only study of 21:00 to 25:00.
+## The six upper tones near 200, 300 and 400 Hz are shared with 1.0.
+## The +/-40 Hz groups also occur outside Eleven in this 2.0 file.
+##
+## Use the sbagenxlib sequence backend and play from the start. Each M
+## voice plays two equal-level tones in both ears. The first nine voices
+## use multiples of 44100/328553 Hz to preserve the 7.450 s recurrence.
+## To fit 16 voices, keep the five strongest near-50 Hz lines, all four
+## near-100 Hz lines and the two strongest repeating lines near 259 Hz.
+## The other seven voices supply all three triplets. Paired levels use
+## geometric means of measured amplitudes. Overall target is 8% RMS.
+##
+## A silent two-second linear slide sets phase before the fade-in.
+## The 256.87 Hz flanks advance 1/4 cycle together. The last four tones
+## advance 1/4 cycle left and retreat 1/4 cycle right, placing both
+## flanks of 323.63 and 384.87 Hz in opposite polarity across ears.
+## All audible pitches then stay fixed. Keep voice order across frames.
+-SE
+-r 44100
+-R 100
+-F 15000
+
+init: 50.133007M0.671125/0 49.998783M0.134225/0 50.20012/0 99.997565M1.610699/0 99.997565M1.342249/0 199.99513M4.026748/0 258.986982M3.892523/0 299.992695M4.026748/0 399.99026M7.516595/0 256.87/0 257.12M80/0 354.25M61.24/0 283.63+0.5/0 363.63+0.5/0 344.87+0.5/0 424.87+0.5/0
+quiet: 50.133007M0.671125/0 49.998783M0.134225/0 50.20012/0 99.997565M1.610699/0 99.997565M1.342249/0 199.99513M4.026748/0 258.986982M3.892523/0 299.992695M4.026748/0 399.99026M7.516595/0 256.87/0 256.87M80/0 354.25M61.24/0 283.63/0 363.63/0 344.87/0 424.87/0
+sc2: 50.133007M0.671125/7.9942 49.998783M0.134225/10.3244 50.20012/2.285 99.997565M1.610699/5.3323 99.997565M1.342249/3.4272 199.99513M4.026748/2.4579 258.986982M3.892523/1.5554 299.992695M4.026748/1.9579 399.99026M7.516595/2.7232 256.87/1.4455 256.87M80/0.6918 354.25M61.24/2.9268 283.63/0.4694 363.63/0.4838 344.87/0.506 424.87/0.511
+
+00:00:00 init ->
+00:00:02 quiet ->
+00:00:17 sc2
+00:29:45 sc2 ->
+00:30:00 quiet

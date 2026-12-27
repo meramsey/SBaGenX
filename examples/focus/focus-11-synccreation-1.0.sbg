@@ -1,0 +1,21 @@
+## Focus 11 - SyncCreation 1.0 - Access Channel
+## Track 04, identified by the spoken Eleven cue at 11:26 despite the Focus 12
+## label. Track 03 in this copy guides Focus 10 and serves as a control.
+## These 13 shared pitches recur in all four minutes from 14:00 to 18:00.
+## Each tone plays in both ears. The spacings are between shared tones.
+## No complete +/-40 Hz triplet from the 2.0 comparison passed here.
+##
+## Tone-only audition. Relative amplitudes follow the measured channel
+## average. The overall gain targets 8% RMS for comparison with 2.0.
+-SE
+-r 44100
+-R 100
+-F 15000
+
+off: -
+sc1: 49.7496/2.8992 49.9997/5.4069 50.4996/2.4633 99.2492/2.715 100.7491/2.4089 197.9985/3.4662 201.9985/3.0802 256.9981/2.7291 260.9981/2.4949 297.9978/2.5858 301.9978/2.3262 396.2472/3.642 403.7471/3.2531
+
+00:00:00 off ->
+00:00:15 sc1
+00:29:45 sc1 ->
+00:30:00 off

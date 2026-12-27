@@ -6,7 +6,7 @@
 ## Total tone-set amplitude is kept <= 100 to avoid clipping.
 -SE
 -r 48000
--R 1000
+-R 100
 -F 15000
 
 off: -

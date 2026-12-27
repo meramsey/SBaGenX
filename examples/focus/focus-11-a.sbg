@@ -9,7 +9,7 @@
 ## audition values preserving the measured hierarchy while totaling 100.
 -SE
 -r 44100
--R 1000
+-R 100
 -F 15000
 
 off: -
