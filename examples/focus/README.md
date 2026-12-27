@@ -18,6 +18,17 @@ The 1.0 track labeled Focus 12 actually guides Access Channel. The Eleven cue is
 
 Both matched samples contain tones near 198/202, 298/302 and 396.25/403.75 Hz in **both** channels. All six passed in every 20-second window of both four-minute samples at 18 dB above the nearby spectral background. The near-400 Hz pair was absent from the joint detections in the selected before and after controls. The 2.0 groups centered near 256.87, 323.63 and 384.87 Hz passed the carrier-plus-both-flanks test in 7/12, 12/12 and 12/12 windows respectively at 12 dB. None passed in the 102 full 1.0 track 04 windows. All three groups also occur in the 2.0 Expanded Awareness control. From 16:00–27:00 the shared 256.87 ±40 Hz group passes in 13/33 Access Channel windows and 22/33 Expanded Awareness windows. An opposite-polarity test misses it in both. The offsets alone cannot identify the exercise.
 
+## What moves in the source audio
+
+| Edition | Background evidence | Continuity |
+| --- | --- | --- |
+| 1.0, track 04 | Several spectral dips move together near 9.83 s from 16:40. The right pattern leads the left by about 1.9 s there. | Moderate. Across 14:00–18:00 the balance repeats at a 9.75 s lag (r = 0.83), but a single fit loses phase across halves (r = 0.185). |
+| 2.0, track 03 | A pronounced dip travels through roughly 1.1–9.7 kHz and back in 12.50 s. The right pattern follows by about 1.56 s. | High. Across 21:00–25:00 the second half tracks the first-half model (r = 0.942). Expanded Awareness 2.0 also carries a 12.50 s cycle (r = 0.773). |
+
+The offsets describe the timing of changes in spectral color. They do not specify a delay for an entire audio channel. The detailed offsets come from short passage fits. The longer test uses left-minus-right level in 40 bands between 500 Hz and 16 kHz, 0.5 s Hann frames every 0.25 s and a fixed six-harmonic prediction across halves. Lag r compares the data with a delayed copy. Both correlations describe the recordings.
+
+The recordings support two distinct variants. The sideband spacings and the much slower background cycles are different quantities. Matching the pitches and average noise level alone can still leave a static-sounding result. Neither steady example should be treated as a recreation of those moving dips.
+
 ## How to compare
 
 From the repository root, run both examples from the beginning with the default sbagenxlib sequence backend.
